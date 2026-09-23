@@ -12,6 +12,9 @@ local function setup_bold_highlights()
 	vim.api.nvim_set_hl(0, "DiagnosticWarnBold", vim.tbl_extend("force", warn_hl, { bold = true }))
 	vim.api.nvim_set_hl(0, "DiagnosticInfoBold", vim.tbl_extend("force", info_hl, { bold = true }))
 	vim.api.nvim_set_hl(0, "DiagnosticHintBold", vim.tbl_extend("force", hint_hl, { bold = true }))
+	vim.api.nvim_set_hl(0, "StatuslineDiffAdd", { fg = "#98c379", bold = true })
+	vim.api.nvim_set_hl(0, "StatuslineDiffChange", { fg = "#d19a66", bold = true })
+	vim.api.nvim_set_hl(0, "StatuslineDiffDelete", { fg = "#e06c75", bold = true })
 end
 
 -- Setup bold highlights after colorscheme loads
@@ -61,15 +64,45 @@ local function get_diagnostics()
 	return ""
 end
 
+local function get_git_diff()
+	local diff = vim.b.gitsigns_status_dict
+
+	if not diff then
+		return ""
+	end
+
+	local parts = {}
+
+	if diff.added and diff.added > 0 then
+		table.insert(parts, string.format("%%#StatuslineDiffAdd#+%d%%*", diff.added))
+	end
+
+	if diff.changed and diff.changed > 0 then
+		table.insert(parts, string.format("%%#StatuslineDiffChange#~%d%%*", diff.changed))
+	end
+
+	if diff.removed and diff.removed > 0 then
+		table.insert(parts, string.format("%%#StatuslineDiffDelete#-%d%%*", diff.removed))
+	end
+
+	if #parts > 0 then
+		return " " .. table.concat(parts, " ") .. " "
+	end
+
+	return ""
+end
+
 -- Build the complete statusline
 function M.statusline()
 	local diagnostics = get_diagnostics()
+	local git_diff = get_git_diff()
 
 	return table.concat({
 		" %f", -- filepath
 		" %m", -- modified flag
 		" %r", -- readonly flag
 		"%=", -- right align
+		git_diff, -- added/removed line counts
 		diagnostics, -- diagnostic counts
 		"%y", -- filetype
 		" %l:%c", -- line:column
