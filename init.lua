@@ -4,46 +4,31 @@ require("config.autocmd")
 require("core.lazy")
 require("core.lsp")
 
-vim.cmd("colorscheme default")
-
-local function macos_appearance()
-  local handle = io.popen("defaults read -g AppleInterfaceStyle 2>/dev/null")
-
-  if not handle then
-    return "light"
-  end
-
-
-  local result = handle:read("*a")
-  handle:close()
-
-  if result:match("Dark") then
-    return "dark"
+local function apply_theme()
+  if vim.o.background == "dark" then
+    vim.o.cursorline = true
+    vim.opt.guicursor = vim.api.nvim_get_option_info2("guicursor", {}).default
+    vim.cmd("colorscheme catppuccin-mocha")
   else
-    return "light"
+    vim.o.cursorline = false
+    -- NOTE this are needed for light mode default theme
+    vim.opt.guicursor = {
+      "n-v-c:block-Cursor/lCursor-blinkon500-blinkoff500",
+      "i-ci:ver25-CursorInsert-blinkon500-blinkoff500",
+      "r-cr:hor20-CursorReplace-blinkon500-blinkoff500",
+    }
+    vim.cmd("colorscheme catppuccin-latte")
   end
 end
 
+vim.api.nvim_create_autocmd("OptionSet", {
+  pattern = "background",
+  callback = apply_theme,
+})
 
-
-if macos_appearance() == "dark" then
-  vim.o.background = "dark"
-
-  vim.cmd("colorscheme catppuccin-mocha")
-else
-  vim.o.background = "light"
-  vim.o.cursorline = false
-
-  vim.cmd("colorscheme catppuccin-latte")
-
-  -- NOTE this are needed for light mode default theme
-  vim.opt.guicursor = {
-    "n-v-c:block-Cursor/lCursor-blinkon500-blinkoff500",
-    "i-ci:ver25-CursorInsert-blinkon500-blinkoff500",
-    "r-cr:hor20-CursorReplace-blinkon500-blinkoff500",
-  }
-  -- local main_cursor_color='#BEFC65'
-  -- vim.api.nvim_set_hl(0, "Cursor", { fg = "black", bg = main_cursor_color })
-  -- vim.api.nvim_set_hl(0, "CursorInsert", { fg = "black", bg = main_cursor_color })
-  -- vim.api.nvim_set_hl(0, "CursorReplace", { fg = "black", bg = main_cursor_color })
-end
+-- NOTE run after nvim's own VimEnter check, otherwise the colorscheme setting
+-- 'background' makes nvim disable terminal background auto-detection
+vim.api.nvim_create_autocmd("VimEnter", {
+  once = true,
+  callback = apply_theme,
+})

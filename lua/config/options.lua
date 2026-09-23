@@ -42,8 +42,6 @@ vim.o.completeopt = "menuone,noselect"
 -- NOTE: You should make sure your terminal supports this
 vim.o.termguicolors = true
 
-vim.cmd.colorscheme("habamax")
-
 vim.o.smartindent = true
 vim.o.tabstop = 2
 vim.o.expandtab = true
