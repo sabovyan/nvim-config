@@ -6,8 +6,8 @@
 brew install lua-language-server 
 
 ### typescript
-npm install -g @vtsls/language-server 
-npm install @typescript/native-preview
+# npm install -g @vtsls/language-server 
+npm install -g @typescript/native-preview
 
 ### eslint, jsonls
 npm i -g vscode-langservers-extracted 
@@ -23,3 +23,6 @@ npm i -g bash-language-server
 
 ### biome
 npm install [-g] @biomejs/biome
+
+### astro
+npm install -g @astrojs/language-server
