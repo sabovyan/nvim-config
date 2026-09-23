@@ -22,8 +22,9 @@ return {
 							return "]c"
 						end
 						vim.schedule(function()
-							gs.next_hunk()
-							vim.cmd("normal! zz")
+							gs.next_hunk(nil, function()
+								vim.cmd("normal! zz")
+							end)
 						end)
 						return "<Ignore>"
 					end, { expr = true })
@@ -33,8 +34,9 @@ return {
 							return "[c"
 						end
 						vim.schedule(function()
-							gs.prev_hunk()
-							vim.cmd("normal! zz")
+							gs.prev_hunk(nil, function()
+								vim.cmd("normal! zz")
+							end)
 						end)
 
 						return "<Ignore>"
