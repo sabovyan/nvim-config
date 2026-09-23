@@ -10,12 +10,12 @@ return {
       -- refer to the configuration section below
       dashboard = { enabled = true },
       -- notifier = { enabled = true },
-      -- scroll = { enabled = true },
+      scroll = { enabled = true },
       words = { enabled = true },
       input = { enabled = true },
       picker = { enabled = true },
       terminal = { enabled = true },
-      lazygit = { enabled = true },
+      -- lazygit = { enabled = true },
       bigfile = { enabled = true },
       bufdelete = { enabled = true },
       quickfile = { enabled = true },
@@ -27,13 +27,6 @@ return {
     },
 
     keys = {
-      {
-        "<leader>gg",
-        function()
-          Snacks.lazygit()
-        end,
-        desc = "Lazygit",
-      },
       {
         "<leader>bd",
         function()
