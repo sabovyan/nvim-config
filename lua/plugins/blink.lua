@@ -22,16 +22,8 @@ return {
     ---@module 'blink.cmp'
     ---@type blink.cmp.Config
     opts = {
-      keymap = { 
+      keymap = {
         preset = 'default',
-        ["<Tab>"] = {
-          function() -- sidekick next edit suggestion (check first)
-            if require("sidekick").nes_jump_or_apply() then
-              return true
-            end
-          end,
-          "fallback",
-        },
       },
 
       appearance = {
