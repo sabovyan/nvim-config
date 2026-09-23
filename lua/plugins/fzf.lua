@@ -69,7 +69,13 @@ return {
 
 			-- Search
 			vim.keymap.set({ "n", "v" }, "<leader>sw", function()
-				fzf.grep_cword({ winopts = { fullscreen = true } })
+				fzf.grep_cword({ winopts = { 
+					fullscreen = true,
+						preview = {
+							layout = "vertical",
+							vertical = "down:45%",
+						},
+        } })
 			end, { desc = "Grep Current Word" })
 
 			vim.keymap.set("n", "<leader>sf", function()
@@ -79,6 +85,10 @@ return {
 					glob_separator = "%s%-%-", -- query separator pattern (lua): ' --'
 					winopts = {
 						fullscreen = true,
+						preview = {
+							layout = "vertical",
+							vertical = "down:45%",
+						},
 					},
 				})
 			end, { desc = "Grep Current Working Directory" })
@@ -94,7 +104,7 @@ return {
 			-- Git
 			local git_options = { winopts = { fullscreen = true } }
 
-			vim.keymap.set("n", "<leader>gs", function()
+			vim.keymap.set("n", "<leader>gg", function()
 				fzf.git_status(git_options)
 			end, { desc = "Git Status" })
 
