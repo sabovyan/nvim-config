@@ -20,9 +20,6 @@ return {
       diagnostics = {
         globals = {'vim'}, -- Recognize 'vim' as a global variable
       },
-      workspace = {
-        library = vim.api.nvim_get_runtime_file("", true), -- Make the server aware of Neovim runtime files
-      },
       runtime = {
         version = 'LuaJIT', -- Specify the Lua version (common for Neovim)
       },

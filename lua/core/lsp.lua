@@ -7,7 +7,6 @@ vim.lsp.enable({
   "jsonls",
   "cspell_ls",
   "tailwindcss",
-  "copilot",
   "bashls",
   "astro",
   "rust_analyzer",

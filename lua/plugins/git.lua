@@ -22,7 +22,7 @@ return {
 							return "]c"
 						end
 						vim.schedule(function()
-							gs.next_hunk(nil, function()
+							gs.nav_hunk("next", nil, function()
 								vim.cmd("normal! zz")
 							end)
 						end)
@@ -34,7 +34,7 @@ return {
 							return "[c"
 						end
 						vim.schedule(function()
-							gs.prev_hunk(nil, function()
+							gs.nav_hunk("prev", nil, function()
 								vim.cmd("normal! zz")
 							end)
 						end)
@@ -47,7 +47,7 @@ return {
 					map("n", "<C-y>", gs.stage_hunk, { desc = "[G]itsigns [S]tage hunk" })
 					map("n", "<leader>ghr", gs.reset_hunk, { desc = "[G]itsigns [R]eset hunk" })
 					map("n", "<leader>ghS", gs.stage_buffer)
-					map("n", "<leader>ghu", gs.undo_stage_hunk)
+					map("n", "<leader>ghu", gs.stage_hunk, { desc = "[G]itsigns [U]nstage hunk" })
 					map("n", "do", gs.preview_hunk, { desc = "[G]itsigns [P]review hunk" })
 					map("n", "<leader>ghb", function()
 						gs.blame_line({ full = true })
@@ -55,18 +55,10 @@ return {
 					map(
 						"n",
 						"<leader>gtd",
-						gs.toggle_deleted,
-						{ desc = "[G]itsigns [T]oggle [D]eleted" }
+						gs.preview_hunk_inline,
+						{ desc = "[G]itsigns Preview hunk inline" }
 					)
 					map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>")
-					-- map("n", "<leader>ghR", gs.reset_buffer)
-					-- map("n", "<leader>gtb", gs.toggle_current_line_blame)
-					-- map("n", "<leader>ghd", gs.diffthis, { desc = "[G]itsigns [D]iff [T]his" })
-					-- map("n", "<leader>ghD", function()
-					-- 	gs.diffthis("~")
-					-- end)
-
-					-- Text object
 				end,
 			})
 		end,

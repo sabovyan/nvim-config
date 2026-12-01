@@ -42,7 +42,6 @@ vim.keymap.set("n", "<leader>bp", "<cmd>bprevious<cr>", { desc = "[P]rev [B]uffe
 vim.keymap.set("n", "<S-l>", "<cmd>bnext<cr>", { desc = "[N]ext [B]uffer" })
 vim.keymap.set("n", "<leader>bn", "<cmd>bnext<cr>", { desc = "[N]ext [B]uffer" })
 vim.keymap.set("n", "<leader>bb", "<cmd>e #<cr>", { desc = "[S]witch to [O]ther [B]uffer" })
-vim.keymap.set("n", "leader>bd", "<cmd>bdelete<cr>", { desc = "[D]elete [B]uffer" })
 
 -- Clear search with <esc>
 vim.keymap.set({ "i", "n" }, "<esc>", "<cmd>noh<cr><esc>", { desc = "Escape and clear hlsearch" })
@@ -127,7 +126,6 @@ end, { desc = "Previous error" })
 -- map("n", "<leader>L", function() Util.news.changelog() end, { desc = "LazyVim Changelog" })
 
 vim.keymap.set("n", "<leader>ml", "<cmd>Lazy<cr>", { desc = "[O]pen Lazy" })
-vim.keymap.set("n", "<leader>mm", "<cmd>Mason<cr>", { desc = "[O]pen Mason" })
 
 vim.keymap.set("t", "<esc><esc>", "<c-\\><c-n>", { desc = "Enter Normal Mode" })
 vim.keymap.set("t", "<C-h>", "<cmd>wincmd h<cr>", { desc = "Go to left window" })
@@ -193,7 +191,7 @@ vim.keymap.set("n", "<leader>cyC", function()
 end, { silent = true, desc = "Yank File Path" })
 
 vim.keymap.set("n", "<leader>cyc", function()
-	vim.fn.setreg("+", vim.fn.expand("%:p:h"))
+	vim.fn.setreg("+", vim.fn.expand("%:t"))
 end, { desc = "Yank File Name" })
 
 vim.keymap.set("n", "<leader>dh", function()
@@ -202,7 +200,7 @@ end, { desc = "Hide diagnostics" })
 
 vim.keymap.set("n", "<leader>ds", function()
   vim.diagnostic.config({ virtual_lines = true, virtual_text = false })
-end, { desc = "Hide diagnostics" })
+end, { desc = "Show diagnostics" })
 
 vim.keymap.set("n", "<leader>?", function()
 	local word = vim.fn.expand("<cword>")
@@ -213,106 +211,3 @@ vim.keymap.set("n", "<leader>?", function()
 		print("No help for " .. word)
 	end
 end, { desc = "help", silent = true })
-
--- local function log()
--- 	local word = vim.fn.expand("<cword>")
--- 	-- get the file name
--- 	local file = vim.fn.expand("%:t")
--- 	-- get the function name / scope
--- 	-- local scope = vim.fn.expand("<cscope>")
---
--- 	local ts_utils = require("nvim-treesitter.ts_utils")
---
--- 	local current_node = ts_utils.get_node_at_cursor()
---
--- 	local expr = current_node
---
--- 	while expr do
--- 		if expr:type() == "function_declaration" then
--- 			break
--- 		elseif expr:type() == "function_definition" then
--- 			expr = expr:parent()
--- 			break
--- 		end
--- 		expr = expr:parent()
--- 	end
---
--- 	if not expr then
--- 		return ""
--- 	end
---
--- 	local expr_child = expr:child(5)
---
--- 	local node_text = ts_utils.get_node_text(expr_child)
---
--- 	return node_text[1]
--- end
-
--- overall the result should be something lile this
---  [filename]: [function_name]: [variable that should be logged]
-
-function my_log()
-	local ts_utils = require("nvim-treesitter.ts_utils")
-	local current_node = ts_utils.get_node_at_cursor()
-	local expr = current_node
-
-	while expr do
-		if expr:type() == "function_definition" then
-			print("function_definition")
-			expr = expr:parent()
-			break
-		end
-		if expr:type() == "function_declaration" then
-			break
-		end
-		expr = expr:parent()
-	end
-
-	if not expr then
-		return ""
-	end
-
-	for node, field in expr:iter_children() do
-		-- if field == "identifier" then
-		-- 	local bufnr = vim.api.nvim_get_current_buf()
-		-- 	-- local text = vim.treesitter.get_node_text(node, bufnr)[1]
-		--
-		-- 	local text = ts_utils.get_node_text(node)[1]
-		--
-		-- 	print(text)
-		-- end
-
-		if field == "identifier" then
-			local text = ts_utils.get_node_text(node)[1]
-
-			print(text)
-		end
-
-		if field == "name" then
-			local text = ts_utils.get_node_text(node)[1]
-
-			print(text)
-		end
-	end
-
-	return ""
-end
-
-local something = function()
-	local count = 0
-
-	return function()
-		count = count + 1
-		return count
-	end
-end
-
--- vim.keymap.set("n", "<leader>t", function()
--- 	cwd.test()
---
--- 	-- if word == "" then
--- 	-- 	print("No function found")
--- 	-- 	return
--- 	-- end
--- 	-- print(vim.inspect(word))
--- end, { desc = "Log current function" })
