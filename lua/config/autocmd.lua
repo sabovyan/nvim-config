@@ -77,3 +77,14 @@ vim.api.nvim_create_autocmd("FileType", {
 	pattern = { "qf" },
 	command = [[nnoremap <buffer> <CR> <CR>:cclose<CR>]],
 })
+
+-- start treesitter highlighting for every filetype that has a parser installed
+vim.api.nvim_create_autocmd("FileType", {
+	desc = "Start treesitter highlighting",
+	callback = function(ev)
+		if vim.treesitter.highlighter.active[ev.buf] then
+			return
+		end
+		pcall(vim.treesitter.start, ev.buf)
+	end,
+})
