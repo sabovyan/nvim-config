@@ -10,10 +10,10 @@ return {
       -- refer to the configuration section below
       dashboard = { enabled = true },
       -- notifier = { enabled = true },
-      scroll = { enabled = true },
+      scroll = { enabled = false },
       words = { enabled = true },
       input = { enabled = true },
-      picker = { enabled = true },
+      picker = { enabled = false },
       terminal = { enabled = true },
       -- lazygit = { enabled = true },
       bigfile = { enabled = true },
