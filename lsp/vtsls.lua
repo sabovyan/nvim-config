@@ -89,6 +89,11 @@ return {
       return
     end
 
+    -- TypeScript 7+ projects are handled by the native `tsc` LSP
+    if not require('utils').uses_legacy_ts(project_root) then
+      return
+    end
+
     on_dir(project_root)
   end,
   settings = {

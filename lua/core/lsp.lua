@@ -1,7 +1,9 @@
 vim.lsp.enable({
+  'tsc',
   "lua_ls",
   "vtsls",
   "eslint",
+  "stylelint_lsp",
   "jsonls",
   "cspell_ls",
   "tailwindcss",
