@@ -1,35 +1,34 @@
-local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+require("config.options")
+require("config.keymaps")
+require("config.autocmd")
+require("core.lazy")
+require("core.lsp")
 
-if not vim.loop.fs_stat(lazypath) then
-	vim.fn.system({
-		"git",
-		"clone",
-		"--filter=blob:none",
-		"https://github.com/folke/lazy.nvim.git",
-		"--branch=stable", -- latest stable release
-		lazypath,
-	})
+local function apply_theme()
+  if vim.o.background == "dark" then
+    vim.o.cursorline = true
+    vim.opt.guicursor = vim.api.nvim_get_option_info2("guicursor", {}).default
+    vim.cmd("colorscheme catppuccin-mocha")
+  else
+    vim.o.cursorline = false
+    -- NOTE this are needed for light mode default theme
+    vim.opt.guicursor = {
+      "n-v-c:block-Cursor/lCursor-blinkon500-blinkoff500",
+      "i-ci:ver25-CursorInsert-blinkon500-blinkoff500",
+      "r-cr:hor20-CursorReplace-blinkon500-blinkoff500",
+    }
+    vim.cmd("colorscheme catppuccin-latte")
+  end
 end
-vim.opt.rtp:prepend(lazypath)
 
-require("configs")
+vim.api.nvim_create_autocmd("OptionSet", {
+  pattern = "background",
+  callback = apply_theme,
+})
 
-require("lazy").setup({
-	{ import = "plugins.appearance" },
-	{ import = "plugins.version_control" },
-	{ import = "plugins.navigation" },
-	{ import = "plugins.editor" },
-	{ import = "plugins.helpers" },
-}, {
-	install = {
-		-- install missing plugins on startup. This doesn't increase startup time.
-		missing = true,
-		-- try to load one of these colorschemes when starting an installation during startup
-		colorscheme = { "tokyonight-storm", "catppuccin", "habamax" },
-	},
-	change_detection = {
-		-- automatically check for config file changes and reload the ui
-		enabled = true,
-		notify = false,
-	},
+-- NOTE run after nvim's own VimEnter check, otherwise the colorscheme setting
+-- 'background' makes nvim disable terminal background auto-detection
+vim.api.nvim_create_autocmd("VimEnter", {
+  once = true,
+  callback = apply_theme,
 })
